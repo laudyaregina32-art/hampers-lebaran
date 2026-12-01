@@ -1150,193 +1150,109 @@
       border-bottom: 1px solid var(--hl-border) !important;
     }
 
-
-    /* ===== DETAIL PAKET: OVERVIEW / SPESIFIKASI / DESKRIPSI ===== */
-    .hl-product-hero-section {
-      padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
-    }
-    .hl-detail-section {
+    /* ===== KEUNGGULAN & LAYANAN PAKET (CARD 2 TAB) ===== */
+    .hl-guarantee-section {
       padding-top: 0;
-      padding-bottom: clamp(3rem, 5vw, 4.5rem);
+      padding-bottom: clamp(2.75rem, 5vw, 4rem);
     }
-    .hl-detail-anchor {
-      scroll-margin-top: 96px;
+    .hl-guarantee-card {
+      background: var(--hl-surface);
+      border: 1px solid #e2e9e4;
+      border-radius: 14px;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: 0 4px 20px rgba(33, 60, 53, 0.045);
     }
-    .hl-detail-tabs {
+    .hl-guarantee-tabs {
       display: flex;
       align-items: center;
-      gap: clamp(1.5rem, 4vw, 2.75rem);
-      border-bottom: 1px solid var(--hl-border);
-      margin-bottom: 2rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      gap: 1.75rem;
+      border-bottom: 1px solid #e4ece6;
     }
-    .hl-detail-tabs::-webkit-scrollbar {
-      display: none;
-    }
-    .hl-detail-tab {
-      position: relative;
-      display: inline-block;
-      padding: 0.9rem 0.15rem;
-      font-size: 1rem;
+    .hl-guarantee-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 0.25rem 0.2rem 0.9rem;
+      margin-bottom: -1px;
+      font-family: var(--hl-font-sans);
+      font-size: 0.98rem;
       font-weight: 500;
       color: var(--hl-text-muted);
-      text-decoration: none;
+      cursor: pointer;
       white-space: nowrap;
-      border-bottom: 2.5px solid transparent;
-      margin-bottom: -1px;
       transition: color 180ms ease, border-color 180ms ease;
     }
-    .hl-detail-tab:hover {
+    .hl-guarantee-tab:hover {
       color: var(--hl-text);
     }
-    .hl-detail-tab.is-active {
+    .hl-guarantee-tab.is-active {
       color: var(--hl-text);
       font-weight: 700;
       border-bottom-color: var(--hl-text);
     }
-    .hl-detail-card {
-      background: var(--hl-surface);
-      border: 1px solid var(--hl-border);
-      border-radius: var(--hl-radius-md);
-      padding: clamp(1.4rem, 3vw, 2.25rem);
-      box-shadow: 0 2px 14px rgba(33, 60, 53, 0.04);
-      margin-bottom: 1.5rem;
+    .hl-guarantee-panel {
+      display: none;
+      padding-top: 1.45rem;
     }
-    .hl-detail-card__title {
+    .hl-guarantee-panel.is-active {
+      display: block;
+    }
+    .hl-guarantee-heading {
       font-family: var(--hl-font-sans) !important;
-      font-size: 1.12rem !important;
+      font-size: 1.05rem !important;
       font-weight: 700 !important;
       letter-spacing: -0.01em;
-      color: var(--hl-accent);
-      margin: 0 0 1.35rem;
-    }
-    .hl-spec-layout {
-      display: grid;
-      grid-template-columns: minmax(180px, 280px) 1fr;
-      gap: 1.5rem 2.5rem;
-      align-items: start;
-    }
-    .hl-spec-group__label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 1rem;
-      font-weight: 700;
       color: var(--hl-text);
-      padding-top: 0.35rem;
+      margin: 0 0 1.15rem;
     }
-    .hl-spec-group__bar {
-      width: 3.5px;
-      height: 1.15em;
-      border-radius: 4px;
-      background: var(--hl-accent);
+    .hl-guarantee-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .hl-guarantee-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.35rem;
+      border: 1px solid #e4ece6;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .hl-guarantee-icon {
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
-    }
-    .hl-spec-rows {
-      width: 100%;
-    }
-    .hl-spec-row {
-      display: grid;
-      grid-template-columns: minmax(145px, 40%) 1fr;
-      gap: 0.75rem 1.25rem;
-      align-items: center;
-      padding: 0.78rem 0;
-      border-bottom: 1px solid #e4ece6;
-    }
-    .hl-spec-row:first-child {
-      padding-top: 0.25rem;
-    }
-    .hl-spec-row__key {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--hl-text);
-    }
-    .hl-spec-row__val {
-      font-size: 0.92rem;
-      color: var(--hl-text-muted);
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .hl-spec-check {
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #2f7d32;
-      color: #ffffff;
-      flex-shrink: 0;
+      color: #4e5f58;
     }
-    .hl-spec-extra.is-collapsed,
-    .hl-desc-extra.is-collapsed {
-      display: none;
-    }
-    .hl-detail-toggle-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-    .hl-detail-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 220px;
-      min-height: 44px;
-      padding: 0.55rem 1.5rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--hl-text);
-      background: var(--hl-surface);
-      border: 1px solid #8fa399;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 180ms ease, border-color 180ms ease;
-    }
-    .hl-detail-toggle-btn:hover {
-      background: var(--hl-bg);
-      border-color: var(--hl-accent-dark);
-    }
-    .hl-desc-kicker {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--hl-text);
-      margin: 0 0 0.75rem;
-    }
-    .hl-desc-subhead {
+    .hl-guarantee-item__title {
+      font-family: var(--hl-font-sans);
       font-size: 0.95rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
       color: var(--hl-text);
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.3rem;
+      line-height: 1.35;
     }
-    .hl-detail-desc p {
-      font-size: 0.94rem;
-      line-height: 1.72;
+    .hl-guarantee-item__desc {
+      font-size: 0.87rem;
+      line-height: 1.58;
       color: var(--hl-text-muted);
-      margin-bottom: 1rem;
-    }
-    .hl-detail-desc p:last-child {
-      margin-bottom: 0;
+      margin: 0;
     }
     @media (max-width: 767.98px) {
-      .hl-spec-layout {
+      .hl-guarantee-grid {
         grid-template-columns: 1fr;
-        gap: 1rem;
       }
-      .hl-spec-row {
-        grid-template-columns: 1fr;
-        gap: 0.25rem;
+      .hl-guarantee-item {
+        padding: 1.05rem 1.1rem;
+        gap: 0.85rem;
       }
-      .hl-detail-toggle-btn {
-        width: 100%;
+      .hl-guarantee-icon {
+        width: 44px;
+        height: 44px;
       }
     }
   </style>
@@ -1570,7 +1486,7 @@
 
   <main id="main-content">
 
-    <section class="hl-section hl-product-hero-section hl-detail-anchor" id="product-overview" aria-labelledby="product-name">
+    <section class="hl-section" aria-labelledby="product-name" style="padding-bottom:clamp(1.75rem,3.5vw,2.75rem);">
       <div class="container">
         <nav aria-label="Breadcrumb">
           <ol class="hl-breadcrumb">
@@ -1682,97 +1598,140 @@
     </section>
 
 
-    <!-- Detail Produk: Tabs Overview / Spesifikasi / Deskripsi -->
-    <section class="hl-detail-section" aria-label="Detail paket hampers">
+    <!-- Keuntungan & Layanan Paket -->
+    <section class="hl-guarantee-section" aria-label="Jaminan kualitas dan layanan Hampers Lebaran">
       <div class="container">
-        <nav class="hl-detail-tabs" role="tablist" aria-label="Navigasi detail paket">
-          <a href="#product-overview" class="hl-detail-tab is-active" role="tab" aria-selected="true">Overview</a>
-          <a href="#spesifikasi" class="hl-detail-tab" role="tab" aria-selected="false">Spesifikasi</a>
-          <a href="#deskripsi" class="hl-detail-tab" role="tab" aria-selected="false">Deskripsi</a>
-        </nav>
+        <div class="hl-guarantee-card">
+          <div class="hl-guarantee-tabs" role="tablist" aria-label="Informasi jaminan dan layanan">
+            <button type="button" class="hl-guarantee-tab is-active" role="tab" id="tab-terjamin"
+              aria-controls="panel-terjamin" aria-selected="true">100% Terjamin</button>
+            <button type="button" class="hl-guarantee-tab" role="tab" id="tab-layanan"
+              aria-controls="panel-layanan" aria-selected="false">Pusat Layanan</button>
+          </div>
 
-        <!-- Card Spesifikasi -->
-        <div class="hl-detail-card hl-detail-anchor" id="spesifikasi" aria-labelledby="spesifikasi-heading">
-          <h2 class="hl-detail-card__title" id="spesifikasi-heading">Spesifikasi</h2>
-          <div class="hl-spec-layout">
-            <div class="hl-spec-group__label">
-              <span class="hl-spec-group__bar" aria-hidden="true"></span>
-              <span>Ringkasan</span>
-            </div>
-            <div>
-              <div class="hl-spec-rows">
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Kategori Paket</div>
-                      <div class="hl-spec-row__val">Hampers Kue &amp; Camilan Lebaran</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Harga Paket</div>
-                      <div class="hl-spec-row__val">Rp 450.000</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Kemasan Utama</div>
-                      <div class="hl-spec-row__val">Toples kedap udara berlabel rapi + box dekoratif Idulfitri</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Isi Kue Utama</div>
-                      <div class="hl-spec-row__val">Nastar butter selai nanas asli, kastengel keju, putri salju</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Varian Tambahan</div>
-                      <div class="hl-spec-row__val">Sagu keju, lidah kucing, atau kue semprit</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Kapasitas Toples</div>
-                      <div class="hl-spec-row__val">250g / 500g (opsional)</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Daya Simpan</div>
-                      <div class="hl-spec-row__val">Hingga 2–3 bulan (kondisi segel kedap udara)</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Pengamanan Kirim Luar Kota</div>
-                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Bubble wrap tebal &amp; kardus ganda</div>
-                    </div>
-                <div class="hl-spec-extra is-collapsed" id="specExtraRows">
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Jaminan Kesegaran</div>
-                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Dipanggang fresh menjelang jadwal pengiriman</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Kombinasi Varian Kue</div>
-                      <div class="hl-spec-row__val">Bebas dikombinasikan sesuai ketersediaan stok</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Personalisasi Kemasan</div>
-                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Stiker label toples, hang tag &amp; kartu ucapan</div>
-                    </div>
-                    <div class="hl-spec-row">
-                      <div class="hl-spec-row__key">Target Penerima</div>
-                      <div class="hl-spec-row__val">Keluarga, sahabat, guru, serta kolega kerja</div>
-                    </div>
+          <div class="hl-guarantee-panel is-active" id="panel-terjamin" role="tabpanel" aria-labelledby="tab-terjamin">
+            <h2 class="hl-guarantee-heading">Keuntungan Pesan di HARAYA HAMPERS LEBARAN</h2>
+            <div class="hl-guarantee-grid">
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 18l12-6 12 6-12 6-12-6z"/>
+                    <path d="M12 18v14l12 6 12-6V18"/>
+                    <path d="M24 24v14"/>
+                    <circle cx="24" cy="11" r="6" fill="#fff"/>
+                    <path d="M21.5 11l1.8 1.8 3.2-3.3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">100% Halal &amp; Quality Control</h3>
+                  <p class="hl-guarantee-item__desc">Semua produk HAMPERS LEBARAN baru, higienis, bersertifikasi halal resmi, serta melalui proses kurasi dan quality control secara ketat.</p>
                 </div>
               </div>
-              <div class="hl-detail-toggle-wrap">
-                <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="specExtraRows">Selengkapnya</button>
+
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M26 9H15a4 4 0 00-4 4v11l14 14a3 3 0 004.2 0l8.8-8.8a3 3 0 000-4.2L26 9z"/>
+                    <circle cx="17.5" cy="15.5" r="2"/>
+                    <path d="M23 23h6M26 20v6"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Harga Transparan &amp; Kompetitif</h3>
+                  <p class="hl-guarantee-item__desc">Menghadirkan paket pilihan dengan harga bersaing sesuai tier anggaran, lengkap dengan rincian isi dan invoice resmi untuk personal maupun perusahaan.</p>
+                </div>
+              </div>
+
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="20" cy="16" r="5"/>
+                    <path d="M11 33c0-5 4-8 9-8s9 3 9 8"/>
+                    <path d="M33 13l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4L33 13z"/>
+                    <path d="M31 29h6a2 2 0 012 2v3a2 2 0 01-2 2h-7l-2-2v-3l3-2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Pelayanan Responsif &amp; Retur Aman</h3>
+                  <p class="hl-guarantee-item__desc">Keamanan pengemasan dan kenyamanan pemesanan menjadi prioritas kami. Nikmati jaminan kemasan aman dan penanganan retur sesuai S&amp;K berlaku.</p>
+                </div>
+              </div>
+
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="16" width="21" height="15" rx="2"/>
+                    <path d="M28 21h7l5 5v5h-12V21z"/>
+                    <circle cx="15" cy="34" r="3"/>
+                    <circle cx="34" cy="34" r="3"/>
+                    <path d="M12 22h11M12 26h7"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Gratis Kartu Ucapan &amp; Kirim Rapi</h3>
+                  <p class="hl-guarantee-item__desc">Nikmati layanan kartu ucapan personalisasi gratis, opsi pita dan logo perusahaan, serta pengiriman terjadwal ke satu atau banyak alamat.</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Card Deskripsi -->
-        <div class="hl-detail-card hl-detail-anchor" id="deskripsi" aria-labelledby="deskripsi-heading">
-          <h2 class="hl-detail-card__title" id="deskripsi-heading">Deskripsi</h2>
-          <div class="hl-detail-desc">
-            <p class="hl-desc-kicker">HARAYA HAMPERS — ARTISAN COOKIES</p>
-            <p class="hl-desc-subhead">KUE KERING LEBARAN RENYAH BERBAHAN PILIHAN &amp; KEMASAN KEDAP UDARA</p>
-              <p>Hampers Kue &amp; Camilan menyajikan cita rasa klasik Idulfitri yang selalu dinantikan di meja tamu keluarga. Setiap varian kue kering dipanggang secara higienis menggunakan bahan berkualitas dengan takaran pas agar teksturnya tetap renyah dan aroma butternya terasa sejak toples pertama dibuka.</p>
-              <p>Seluruh kue dikemas dalam toples kedap udara tersegel rapi untuk menjaga kerenyahan hingga 2–3 bulan sebelum segel dibuka, lengkap dengan box dekoratif bertema hari raya dan kartu ucapan yang dapat disesuaikan dengan pesan Anda.</p>
-            <div class="hl-desc-extra is-collapsed" id="descExtraBody">
-              <p>Anda dapat mengombinasikan pilihan kue sesuai selera penerima dan menambahkan stiker label toples maupun hang tag khusus. Untuk pengiriman ke luar kota, setiap toples dilindungi bantalan bubble wrap tebal dan kardus pelindung ganda guna meminimalkan risiko benturan selama perjalanan.</p>
+          <div class="hl-guarantee-panel" id="panel-layanan" role="tabpanel" aria-labelledby="tab-layanan">
+            <h2 class="hl-guarantee-heading">Pusat Layanan &amp; Konsultasi Pengadaan</h2>
+            <div class="hl-guarantee-grid">
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 16a5 5 0 015-5h16a5 5 0 015 5v12a5 5 0 01-5 5H21l-7 5v-5h-1a2 2 0 01-2-2V16z"/>
+                    <path d="M17 20h14M17 25h9"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Konsultasi WhatsApp Cepat</h3>
+                  <p class="hl-guarantee-item__desc">Tim admin siap membantu pemilihan isi paket, penyesuaian budget, dan cek kuota produksi melalui +62 821-3108-7971 (Senin–Sabtu 08.00–17.00 WIB).</p>
+                </div>
+              </div>
+
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 40s12-10.2 12-19a12 12 0 10-24 0c0 8.8 12 19 12 19z"/>
+                    <circle cx="24" cy="21" r="4"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Workshop Kota Malang</h3>
+                  <p class="hl-guarantee-item__desc">Berlokasi di Jl. Band. Palmerah No. D3-35B, Cemorokandang, Kec. Kedungkandang, Kota Malang — melayani survei sampel dan ambil di tempat dengan janji temu.</p>
+                </div>
+              </div>
+
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 17h28l-2 17a3 3 0 01-3 3H15a3 3 0 01-3-3l-2-17z"/>
+                    <path d="M18 17v-3a6 6 0 0112 0v3"/>
+                    <path d="M19 26h10M24 22v8"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Pendampingan Corporate B2B</h3>
+                  <p class="hl-guarantee-item__desc">Dedicated account representative untuk proyek pengadaan kantor, perbankan, dan instansi — termasuk dokumen penawaran, invoice resmi, dan dummy sampel.</p>
+                </div>
+              </div>
+
+              <div class="hl-guarantee-item">
+                <div class="hl-guarantee-icon" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="12" width="32" height="24" rx="3"/>
+                    <path d="M8 20h32M16 28h8"/>
+                    <circle cx="33" cy="28" r="2.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="hl-guarantee-item__title">Logistik &amp; Garansi Pengemasan</h3>
+                  <p class="hl-guarantee-item__desc">Dilengkapi bubble wrap tebal, penyekat toples, dan kardus pelindung ganda untuk pengiriman dalam kota Malang maupun antarkota di Jawa Timur dan nasional.</p>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="hl-detail-toggle-wrap">
-            <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="descExtraBody">Selengkapnya</button>
           </div>
         </div>
       </div>
@@ -1983,30 +1942,22 @@
     </svg>
   </a>
   <script src="../assets/js/main.min.js?v=2" defer></script>
-
   <script>
     (function () {
-      var tabs = document.querySelectorAll('.hl-detail-tab');
+      var tabs = document.querySelectorAll('.hl-guarantee-tab');
+      var panels = document.querySelectorAll('.hl-guarantee-panel');
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('aria-controls');
           tabs.forEach(function (t) {
             t.classList.remove('is-active');
             t.setAttribute('aria-selected', 'false');
           });
+          panels.forEach(function (p) {
+            p.classList.toggle('is-active', p.id === targetId);
+          });
           tab.classList.add('is-active');
           tab.setAttribute('aria-selected', 'true');
-        });
-      });
-
-      document.querySelectorAll('.hl-detail-toggle-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var targetId = btn.getAttribute('aria-controls');
-          var target = targetId ? document.getElementById(targetId) : null;
-          if (!target) return;
-          var expanded = btn.getAttribute('aria-expanded') === 'true';
-          target.classList.toggle('is-collapsed', expanded);
-          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-          btn.textContent = expanded ? 'Selengkapnya' : 'Tampilkan Lebih Sedikit';
         });
       });
     })();
