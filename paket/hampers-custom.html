@@ -1150,6 +1150,195 @@
       border-bottom: 1px solid var(--hl-border) !important;
     }
 
+
+    /* ===== DETAIL PAKET: OVERVIEW / SPESIFIKASI / DESKRIPSI ===== */
+    .hl-product-hero-section {
+      padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+    .hl-detail-section {
+      padding-top: 0;
+      padding-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
+    .hl-detail-anchor {
+      scroll-margin-top: 96px;
+    }
+    .hl-detail-tabs {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 2.75rem);
+      border-bottom: 1px solid var(--hl-border);
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .hl-detail-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .hl-detail-tab {
+      position: relative;
+      display: inline-block;
+      padding: 0.9rem 0.15rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--hl-text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+    .hl-detail-tab:hover {
+      color: var(--hl-text);
+    }
+    .hl-detail-tab.is-active {
+      color: var(--hl-text);
+      font-weight: 700;
+      border-bottom-color: var(--hl-text);
+    }
+    .hl-detail-card {
+      background: var(--hl-surface);
+      border: 1px solid var(--hl-border);
+      border-radius: var(--hl-radius-md);
+      padding: clamp(1.4rem, 3vw, 2.25rem);
+      box-shadow: 0 2px 14px rgba(33, 60, 53, 0.04);
+      margin-bottom: 1.5rem;
+    }
+    .hl-detail-card__title {
+      font-family: var(--hl-font-sans) !important;
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em;
+      color: var(--hl-accent);
+      margin: 0 0 1.35rem;
+    }
+    .hl-spec-layout {
+      display: grid;
+      grid-template-columns: minmax(180px, 280px) 1fr;
+      gap: 1.5rem 2.5rem;
+      align-items: start;
+    }
+    .hl-spec-group__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--hl-text);
+      padding-top: 0.35rem;
+    }
+    .hl-spec-group__bar {
+      width: 3.5px;
+      height: 1.15em;
+      border-radius: 4px;
+      background: var(--hl-accent);
+      flex-shrink: 0;
+    }
+    .hl-spec-rows {
+      width: 100%;
+    }
+    .hl-spec-row {
+      display: grid;
+      grid-template-columns: minmax(145px, 40%) 1fr;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      padding: 0.78rem 0;
+      border-bottom: 1px solid #e4ece6;
+    }
+    .hl-spec-row:first-child {
+      padding-top: 0.25rem;
+    }
+    .hl-spec-row__key {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--hl-text);
+    }
+    .hl-spec-row__val {
+      font-size: 0.92rem;
+      color: var(--hl-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .hl-spec-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2f7d32;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .hl-spec-extra.is-collapsed,
+    .hl-desc-extra.is-collapsed {
+      display: none;
+    }
+    .hl-detail-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .hl-detail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 220px;
+      min-height: 44px;
+      padding: 0.55rem 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--hl-text);
+      background: var(--hl-surface);
+      border: 1px solid #8fa399;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .hl-detail-toggle-btn:hover {
+      background: var(--hl-bg);
+      border-color: var(--hl-accent-dark);
+    }
+    .hl-desc-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--hl-text);
+      margin: 0 0 0.75rem;
+    }
+    .hl-desc-subhead {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--hl-text);
+      margin: 0 0 0.5rem;
+    }
+    .hl-detail-desc p {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--hl-text-muted);
+      margin-bottom: 1rem;
+    }
+    .hl-detail-desc p:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 767.98px) {
+      .hl-spec-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .hl-spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+      .hl-detail-toggle-btn {
+        width: 100%;
+      }
+    }
   </style>
   <link rel="stylesheet" href="../assets/css/main.min.css">
 
@@ -1271,7 +1460,7 @@
 
   <main id="main-content">
 
-    <section class="hl-section" aria-labelledby="product-name">
+    <section class="hl-section hl-product-hero-section hl-detail-anchor" id="product-overview" aria-labelledby="product-name">
       <div class="container">
         <nav aria-label="Breadcrumb">
           <ol class="hl-breadcrumb">
@@ -1380,6 +1569,103 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Detail Produk: Tabs Overview / Spesifikasi / Deskripsi -->
+    <section class="hl-detail-section" aria-label="Detail paket hampers">
+      <div class="container">
+        <nav class="hl-detail-tabs" role="tablist" aria-label="Navigasi detail paket">
+          <a href="#product-overview" class="hl-detail-tab is-active" role="tab" aria-selected="true">Overview</a>
+          <a href="#spesifikasi" class="hl-detail-tab" role="tab" aria-selected="false">Spesifikasi</a>
+          <a href="#deskripsi" class="hl-detail-tab" role="tab" aria-selected="false">Deskripsi</a>
+        </nav>
+
+        <!-- Card Spesifikasi -->
+        <div class="hl-detail-card hl-detail-anchor" id="spesifikasi" aria-labelledby="spesifikasi-heading">
+          <h2 class="hl-detail-card__title" id="spesifikasi-heading">Spesifikasi</h2>
+          <div class="hl-spec-layout">
+            <div class="hl-spec-group__label">
+              <span class="hl-spec-group__bar" aria-hidden="true"></span>
+              <span>Ringkasan</span>
+            </div>
+            <div>
+              <div class="hl-spec-rows">
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Kategori Paket</div>
+                      <div class="hl-spec-row__val">Hampers Custom &amp; Corporate B2B</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Harga Paket</div>
+                      <div class="hl-spec-row__val">Mulai Rp 300.000 (sesuai tier anggaran)</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Kemasan Utama</div>
+                      <div class="hl-spec-row__val">Hardbox custom sleeve / hot print logo emas atau perak + pita print logo</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Opsi Isi Makanan</div>
+                      <div class="hl-spec-row__val">Kue artisan, kurma premium, madu, kopi, atau teh pilihan</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Opsi Merchandise</div>
+                      <div class="hl-spec-row__val">Tumbler laser grafir logo, mug keramik, dan notebook custom</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Minimum Order &amp; Kapasitas</div>
+                      <div class="hl-spec-row__val">MOQ fleksibel sesuai tier · Kapasitas puluhan hingga ribuan paket</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Layanan Invoice &amp; PIC</div>
+                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Invoice resmi &amp; dedicated account representative</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Distribusi Multi-Alamat</div>
+                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Door-to-door langsung ke daftar alamat klien/cabang</div>
+                    </div>
+                <div class="hl-spec-extra is-collapsed" id="specExtraRows">
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Kustomisasi Kartu Ucapan</div>
+                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Desain corporate identity dari manajemen / direksi</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Sampel Sebelum Produksi</div>
+                      <div class="hl-spec-row__val"><span class="hl-spec-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Dummy/sampel tersedia untuk pesanan korporat skala besar</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Lead Time Produksi</div>
+                      <div class="hl-spec-row__val">Disesuaikan dengan volume pesanan &amp; kerumitan custom</div>
+                    </div>
+                    <div class="hl-spec-row">
+                      <div class="hl-spec-row__key">Target Pengguna</div>
+                      <div class="hl-spec-row__val">Perusahaan, instansi, bank, komunitas &amp; mitra B2B</div>
+                    </div>
+                </div>
+              </div>
+              <div class="hl-detail-toggle-wrap">
+                <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="specExtraRows">Selengkapnya</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Deskripsi -->
+        <div class="hl-detail-card hl-detail-anchor" id="deskripsi" aria-labelledby="deskripsi-heading">
+          <h2 class="hl-detail-card__title" id="deskripsi-heading">Deskripsi</h2>
+          <div class="hl-detail-desc">
+            <p class="hl-desc-kicker">HARAYA HAMPERS — CORPORATE &amp; CUSTOM B2B</p>
+            <p class="hl-desc-subhead">SOLUSI PENGADAAN HAMPERS PERUSAHAAN FLEKSIBEL DENGAN BRANDING EKSKLUSIF</p>
+              <p>Hampers Custom &amp; Corporate dirancang khusus bagi perusahaan dan instansi yang ingin memperkuat hubungan profesional bersama klien, mitra strategis, maupun karyawan saat momen Idulfitri. Setiap paket dapat dikonfigurasi mulai Rp 300.000 mengikuti tier anggaran dan level penerima.</p>
+              <p>Anda bebas mengombinasikan produk konsumsi premium dengan merchandise fungsional berbranding seperti tumbler laser grafir, mug keramik, atau notebook, lengkap dengan custom packaging sleeve, hot print foil emas/perak, pita berlogo, serta kartu ucapan resmi dari manajemen.</p>
+            <div class="hl-desc-extra is-collapsed" id="descExtraBody">
+              <p>Seluruh proses pengadaan didampingi oleh dedicated account representative, termasuk penyediaan dummy sampel untuk proyek skala besar, kelengkapan invoice administrasi, hingga layanan logistik pengiriman door-to-door ke banyak alamat penerima secara terjadwal dan tepat waktu.</p>
+            </div>
+          </div>
+          <div class="hl-detail-toggle-wrap">
+            <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="descExtraBody">Selengkapnya</button>
           </div>
         </div>
       </div>
@@ -1592,6 +1878,34 @@
     </svg>
   </a>
   <script src="../assets/js/main.min.js?v=2" defer></script>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.hl-detail-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+        });
+      });
+
+      document.querySelectorAll('.hl-detail-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('aria-controls');
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          target.classList.toggle('is-collapsed', expanded);
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          btn.textContent = expanded ? 'Selengkapnya' : 'Tampilkan Lebih Sedikit';
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
