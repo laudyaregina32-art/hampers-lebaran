@@ -6,12 +6,14 @@ async function buildAllCss() {
   const fullBootstrap = fs.existsSync('scratch/bootstrap_full.css')
     ? fs.readFileSync('scratch/bootstrap_full.css', 'utf8')
     : fs.readFileSync('assets/css/bootstrap.min.css', 'utf8');
-  const fullStyle = fs.readFileSync('scratch/style_backup.css', 'utf8');
+  const fullStyle = fs.existsSync('assets/css/style.css')
+    ? fs.readFileSync('assets/css/style.css', 'utf8')
+    : fs.readFileSync('scratch/style_backup.css', 'utf8');
   const combinedRaw = fullBootstrap + '\n' + fullStyle;
 
-  // 1. Build site-wide main.min.css (all 18 HTML files)
+  // 1. Build site-wide main.min.css (root, blog, paket, portofolio HTML files)
   const purgedAll = await new PurgeCSS().purge({
-    content: ['*.html', 'assets/js/*.js'],
+    content: ['*.html', 'blog/*.html', 'paket/*.html', 'portofolio/*.html', 'assets/js/*.js'],
     css: [{ raw: combinedRaw }],
     variables: true,
     safelist: {
