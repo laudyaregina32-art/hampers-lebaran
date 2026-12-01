@@ -1751,18 +1751,18 @@
     </section>
 
 
-    <!-- Detail Paket: Overview, Spesifikasi & Deskripsi -->
-    <section class="hl-detail-section" aria-label="Overview, spesifikasi, dan deskripsi paket">
+    <!-- Detail Paket: Overview, Jaminan & Layanan, dan Deskripsi -->
+    <section class="hl-detail-section" aria-label="Overview, jaminan layanan, dan deskripsi paket">
       <div class="container">
         <nav class="hl-detail-nav" aria-label="Navigasi detail paket">
           <a href="#overview" class="hl-detail-nav__item is-active" data-section="overview">Overview</a>
-          <a href="#detail-spesifikasi" class="hl-detail-nav__item" data-section="detail-spesifikasi">Spesifikasi</a>
+          <a href="#detail-jaminan" class="hl-detail-nav__item" data-section="detail-jaminan">Jaminan &amp; Layanan</a>
           <a href="#detail-deskripsi" class="hl-detail-nav__item" data-section="detail-deskripsi">Deskripsi</a>
         </nav>
 
         <div class="hl-detail-stack">
-          <!-- Card 1: 100% Terjamin & Pusat Layanan (bagian Spesifikasi sesuai referensi) -->
-          <div class="hl-detail-card" id="detail-spesifikasi">
+          <!-- Card 1: Jaminan & Layanan (100% Terjamin & Pusat Layanan) -->
+          <div class="hl-detail-card" id="detail-jaminan">
             <div class="hl-guarantee-tabs" role="tablist" aria-label="Informasi jaminan dan layanan">
               <button type="button" class="hl-guarantee-tab is-active" role="tab" id="tab-terjamin"
                 aria-controls="panel-terjamin" aria-selected="true">100% Terjamin</button>
@@ -2130,7 +2130,7 @@
   <script src="../assets/js/main.min.js?v=2" defer></script>
   <script>
     (function () {
-      // 1. Tabs inside Spesifikasi card (100% Terjamin / Pusat Layanan)
+      // 1. Tabs inside Jaminan & Layanan card (100% Terjamin / Pusat Layanan)
       var tabs = document.querySelectorAll('.hl-guarantee-tab');
       var panels = document.querySelectorAll('.hl-guarantee-panel');
       tabs.forEach(function (tab) {
@@ -2171,7 +2171,7 @@
       });
 
       if ('IntersectionObserver' in window) {
-        var sectionIds = ['overview', 'detail-spesifikasi', 'detail-deskripsi'];
+        var sectionIds = ['overview', 'detail-jaminan', 'detail-deskripsi'];
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
