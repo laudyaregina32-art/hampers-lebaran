@@ -217,33 +217,6 @@
       text-decoration: underline;
     }
 
-    /* Author Bio */
-    .hl-author-bio {
-      background: var(--hl-surface);
-      border: 1px solid var(--hl-border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      display: flex;
-      gap: 1.25rem;
-      align-items: center;
-      margin-top: 3rem;
-    }
-
-    .hl-author-bio__img {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 2px solid var(--hl-accent);
-    }
-
-    @media (max-width: 575.98px) {
-      .hl-author-bio {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
   
     /* Overlapping Navbar & Header Synchronization */
     .hl-navbar {
@@ -662,11 +635,73 @@
                   <div class="hl-faq-answer">Tentu, setiap paket hampers sudah termasuk kartu ucapan Idulfitri dan hangtag eksklusif yang dapat dicetak dengan nama keluarga pengirim maupun logo resmi perusahaan pemesan.</div>
                 </details>
               </div>
+            </article>
 
-              <hr class="my-5" style="border-color:var(--hl-border);">
+            <!-- CTA in article -->
+            <div class="hl-info-box mt-5" style="background:var(--hl-warm);border-color:var(--hl-border);">
+              <p style="font-weight:700;color:var(--hl-text);margin-bottom:0.5rem;font-size:1.1rem;">&#127873; Butuh Bantuan Memilih Hampers?</p>
+              <p style="color:var(--hl-text-muted);font-size:0.9rem;margin-bottom:1rem;">Konsultasikan kebutuhan Anda dengan tim kami melalui WhatsApp. Kami siap membantu menemukan paket yang paling tepat untuk keluarga, sahabat, maupun mitra bisnis Anda.</p>
+              <a href="https://wa.me/6282131087971?text=Halo%2C%20saya%20membaca%20artikel%20rekomendasi-hampers-lebaran-di-malang%20dan%20ingin%20berkonsultasi%20paket%20hampers."
+                class="hl-btn-wa" target="_blank" rel="noopener noreferrer" style="font-size:0.9rem;min-height:42px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Konsultasi via WhatsApp
+              </a>
+            </div>
 
-              <!-- Author Bio Box -->
-              <div class="hl-author-bio">
+            <!-- Related articles / Topical Cluster Nav -->
+            <div class="mt-5 pt-4" style="border-top:1px solid var(--hl-border);">
+              <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:1.5rem;">&#128218; Artikel &amp; Panduan Terkait Lainnya</h2>
+              <div class="row g-3">
+                <div class="col-sm-6 col-lg-4">
+                  <a href="ide-hampers-lebaran-malang.html" class="hl-related-card">
+                    <div class="hl-related-card__thumb">
+                      <img src="../assets/images/hampers-rotan.webp" alt="8 Ide Hampers Lebaran Malang yang Unik dan Berkesan"
+                        style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+                    </div>
+                    <div class="hl-related-card__body">
+                      <p class="hl-related-card__cat">Malang Raya &nbsp;&middot;&nbsp; Inspirasi</p>
+                      <p class="hl-related-card__title">8 Ide Hampers Lebaran Malang yang Unik &amp; Berkesan</p>
+                      <p class="hl-related-card__desc">Kombinasi kue kering premium, produk artisan lokal Malang, hingga bingkisan custom instansi.</p>
+                      <span class="hl-related-card__cta">Baca artikel &rarr;</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <a href="tas-hampers-lebaran.html" class="hl-related-card">
+                    <div class="hl-related-card__thumb">
+                      <img src="../assets/images/hampers-box.webp" alt="Tas Hampers Lebaran Pilihan Bahan dan Tips Memilih"
+                        style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+                    </div>
+                    <div class="hl-related-card__body">
+                      <p class="hl-related-card__cat">Kemasan &nbsp;&middot;&nbsp; Panduan</p>
+                      <p class="hl-related-card__title">Tas Hampers Lebaran: Pilihan Bahan &amp; Tips Memilih</p>
+                      <p class="hl-related-card__desc">Panduan memilih tas hantaran yang kuat, rapi, dan dapat dipakai ulang oleh penerima.</p>
+                      <span class="hl-related-card__cta">Baca artikel &rarr;</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <a href="produsen-hampers-lebaran.html" class="hl-related-card">
+                    <div class="hl-related-card__thumb">
+                      <img src="../assets/images/hampers-perusahaan.webp" alt="Produsen Hampers Lebaran untuk Berbagai Kebutuhan"
+                        style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+                    </div>
+                    <div class="hl-related-card__body">
+                      <p class="hl-related-card__cat">Pengadaan &nbsp;&middot;&nbsp; Korporat</p>
+                      <p class="hl-related-card__title">Produsen Hampers Lebaran untuk Berbagai Kebutuhan</p>
+                      <p class="hl-related-card__desc">Tips memilih mitra produksi hampers terpercaya untuk pesanan keluarga maupun skala korporat.</p>
+                      <span class="hl-related-card__cta">Baca artikel &rarr;</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Identitas Penulis -->
+            <div class="hl-author-bio">
               <div class="hl-author-bio__avatar">
                 <img src="../assets/images/foto-regina.webp" alt="Foto Laudya Regina Julia" width="72" height="72"
                   loading="lazy">
@@ -677,8 +712,6 @@
                 <p class="hl-author-bio__desc">Laudya Regina Julia adalah penulis konten spesialis di Hampers Lebaran dengan pengalaman lebih dari 5 tahun dalam industri gifting dan parcel premium. Ia memiliki keahlian mendalam di bidang kurasi produk, desain kemasan modern, serta strategi pengadaan hampers korporat berskala besar. Laudya rutin berbagi tips, panduan, dan tren terbaru seputar hampers Idulfitri melalui blog ini.</p>
               </div>
             </div>
-
-            </article>
 
           </div>
         </div>
