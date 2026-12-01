@@ -1150,17 +1150,22 @@
       border-bottom: 1px solid var(--hl-border) !important;
     }
 
-    /* ===== KEUNGGULAN & LAYANAN PAKET (CARD 2 TAB) ===== */
-    .hl-guarantee-section {
+    /* ===== KEUNGGULAN & DESKRIPSI PAKET ===== */
+    .hl-detail-section {
       padding-top: 0;
       padding-bottom: clamp(2.75rem, 5vw, 4rem);
     }
-    .hl-guarantee-card {
+    .hl-guarantee-card,
+    .hl-detail-card {
       background: var(--hl-surface);
       border: 1px solid #e2e9e4;
       border-radius: 14px;
       padding: clamp(1.25rem, 3vw, 2rem);
       box-shadow: 0 4px 20px rgba(33, 60, 53, 0.045);
+      margin-bottom: 1.5rem;
+    }
+    .hl-detail-card:last-child {
+      margin-bottom: 0;
     }
     .hl-guarantee-tabs {
       display: flex;
@@ -1242,6 +1247,67 @@
       color: var(--hl-text-muted);
       margin: 0;
     }
+    .hl-detail-card__title {
+      font-family: var(--hl-font-sans) !important;
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em;
+      color: var(--hl-accent);
+      margin: 0 0 1.2rem;
+    }
+    .hl-desc-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--hl-text);
+      margin: 0 0 0.7rem;
+    }
+    .hl-desc-subhead {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--hl-text);
+      margin: 0 0 0.5rem;
+    }
+    .hl-detail-desc p {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--hl-text-muted);
+      margin-bottom: 1rem;
+    }
+    .hl-detail-desc p:last-child {
+      margin-bottom: 0;
+    }
+    .hl-desc-extra.is-collapsed {
+      display: none;
+    }
+    .hl-detail-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .hl-detail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 220px;
+      min-height: 44px;
+      padding: 0.55rem 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--hl-text);
+      background: var(--hl-surface);
+      border: 1px solid #8fa399;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .hl-detail-toggle-btn:hover {
+      background: var(--hl-bg);
+      border-color: var(--hl-accent-dark);
+    }
     @media (max-width: 767.98px) {
       .hl-guarantee-grid {
         grid-template-columns: 1fr;
@@ -1253,6 +1319,9 @@
       .hl-guarantee-icon {
         width: 44px;
         height: 44px;
+      }
+      .hl-detail-toggle-btn {
+        width: 100%;
       }
     }
   </style>
@@ -1542,8 +1611,8 @@
     </section>
 
 
-    <!-- Keuntungan & Layanan Paket -->
-    <section class="hl-guarantee-section" aria-label="Jaminan kualitas dan layanan Hampers Lebaran">
+    <!-- Keuntungan, Layanan & Deskripsi Paket -->
+    <section class="hl-detail-section" aria-label="Jaminan kualitas, layanan, dan deskripsi paket">
       <div class="container">
         <div class="hl-guarantee-card">
           <div class="hl-guarantee-tabs" role="tablist" aria-label="Informasi jaminan dan layanan">
@@ -1676,6 +1745,23 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Card Deskripsi -->
+        <div class="hl-detail-card" id="deskripsi" aria-labelledby="deskripsi-heading">
+          <h2 class="hl-detail-card__title" id="deskripsi-heading">Deskripsi</h2>
+          <div class="hl-detail-desc">
+            <p class="hl-desc-kicker">HARAYA HAMPERS — SPIRITUAL GIFTING</p>
+            <p class="hl-desc-subhead">BINGKISAN PERLENGKAPAN IBADAH BERMAKNA UNTUK KEHANGATAN SILATURAHMI</p>
+            <p>Hampers Perlengkapan Ibadah menghadirkan hadiah Idulfitri yang tidak hanya indah dipandang, tetapi juga bermanfaat dalam aktivitas ibadah sehari-hari. Kurasi paket memadukan sajadah bertekstur halus, Al-Qur&#39;an mushaf praktis dengan terjemahan resmi, tasbih 33 butir, serta wewangian non-alkohol.</p>
+            <p>Paket tersedia dalam pilihan set untuk penerima pria (dapat dilengkapi sarung tenun berkualitas) maupun wanita (dapat dilengkapi mukena katun premium) dengan nuansa warna sage green, earthy beige, atau broken white yang menenangkan.</p>
+            <div class="hl-desc-extra is-collapsed" id="descExtraBody">
+              <p>Kemasan hardbox kokoh dilengkapi slot sponge khusus untuk menjaga botol wewangian tetap aman selama pengiriman. Tersedia pula layanan bordir inisial atau nama pada sajadah serta kartu doa Idulfitri personal untuk menjadikan bingkisan terasa lebih hangat bagi orang tua maupun kerabat.</p>
+            </div>
+          </div>
+          <div class="hl-detail-toggle-wrap">
+            <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="descExtraBody">Selengkapnya</button>
           </div>
         </div>
       </div>
@@ -1902,6 +1988,18 @@
           });
           tab.classList.add('is-active');
           tab.setAttribute('aria-selected', 'true');
+        });
+      });
+
+      document.querySelectorAll('.hl-detail-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('aria-controls');
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          target.classList.toggle('is-collapsed', expanded);
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          btn.textContent = expanded ? 'Selengkapnya' : 'Tampilkan Lebih Sedikit';
         });
       });
     })();
