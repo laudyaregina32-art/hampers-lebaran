@@ -1152,28 +1152,29 @@
       border-bottom: 1px solid var(--hl-border) !important;
     }
 
-    /* ===== KEUNGGULAN & DESKRIPSI PAKET ===== */
+    /* ===== KEUNGGULAN, LAYANAN & DESKRIPSI PAKET (3 TAB) ===== */
     .hl-detail-section {
       padding-top: 0;
       padding-bottom: clamp(2.75rem, 5vw, 4rem);
     }
-    .hl-guarantee-card,
-    .hl-detail-card {
+    .hl-guarantee-card {
       background: var(--hl-surface);
       border: 1px solid #e2e9e4;
       border-radius: 14px;
       padding: clamp(1.25rem, 3vw, 2rem);
       box-shadow: 0 4px 20px rgba(33, 60, 53, 0.045);
-      margin-bottom: 1.5rem;
-    }
-    .hl-detail-card:last-child {
-      margin-bottom: 0;
     }
     .hl-guarantee-tabs {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: clamp(1.15rem, 3vw, 2rem);
       border-bottom: 1px solid #e4ece6;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .hl-guarantee-tabs::-webkit-scrollbar {
+      display: none;
     }
     .hl-guarantee-tab {
       background: transparent;
@@ -1248,14 +1249,6 @@
       line-height: 1.58;
       color: var(--hl-text-muted);
       margin: 0;
-    }
-    .hl-detail-card__title {
-      font-family: var(--hl-font-sans) !important;
-      font-size: 1.12rem !important;
-      font-weight: 700 !important;
-      letter-spacing: -0.01em;
-      color: var(--hl-accent);
-      margin: 0 0 1.2rem;
     }
     .hl-desc-kicker {
       font-size: 0.85rem;
@@ -1708,15 +1701,17 @@
     </section>
 
 
-    <!-- Keuntungan, Layanan & Deskripsi Paket -->
+    <!-- Keuntungan, Layanan & Deskripsi Paket (3 Tab) -->
     <section class="hl-detail-section" aria-label="Jaminan kualitas, layanan, dan deskripsi paket">
       <div class="container">
         <div class="hl-guarantee-card">
-          <div class="hl-guarantee-tabs" role="tablist" aria-label="Informasi jaminan dan layanan">
+          <div class="hl-guarantee-tabs" role="tablist" aria-label="Informasi jaminan, layanan, dan deskripsi">
             <button type="button" class="hl-guarantee-tab is-active" role="tab" id="tab-terjamin"
               aria-controls="panel-terjamin" aria-selected="true">100% Terjamin</button>
             <button type="button" class="hl-guarantee-tab" role="tab" id="tab-layanan"
               aria-controls="panel-layanan" aria-selected="false">Pusat Layanan</button>
+            <button type="button" class="hl-guarantee-tab" role="tab" id="tab-deskripsi"
+              aria-controls="panel-deskripsi" aria-selected="false">Deskripsi</button>
           </div>
 
           <div class="hl-guarantee-panel is-active" id="panel-terjamin" role="tabpanel" aria-labelledby="tab-terjamin">
@@ -1843,22 +1838,21 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Card Deskripsi -->
-        <div class="hl-detail-card" id="deskripsi" aria-labelledby="deskripsi-heading">
-          <h2 class="hl-detail-card__title" id="deskripsi-heading">Deskripsi</h2>
-          <div class="hl-detail-desc">
-            <p class="hl-desc-kicker">HARAYA HAMPERS — PREMIUM SERIES</p>
-            <p class="hl-desc-subhead">KEMASAN HARDBOX MAGNETIK &amp; KURASI PRODUK ARTISAN TERPILIH</p>
-            <p>Hampers Premium Lebaran dirancang khusus untuk menghadirkan kesan istimewa sejak pandangan pertama. Menggunakan hardbox magnetik kokoh berpadu pita satin elegan, setiap kotak disusun rapi untuk menjaga keamanan sekaligus estetika saat diterima oleh keluarga besar, kolega senior, maupun mitra bisnis VVIP.</p>
-            <p>Di dalamnya terdapat perpaduan kurma sukari premium yang lembut, aneka kue kering artisan berbahan butter pilihan seperti nastar, kastengel, dan putri salju, serta minuman sparkling grape atau teh pilihan yang melengkapi momen silaturahmi Idulfitri.</p>
-            <div class="hl-desc-extra is-collapsed" id="descExtraBody">
-              <p>Untuk kebutuhan relasi bisnis maupun instansi, paket ini juga mendukung personalisasi kartu ucapan resmi serta penyesuaian pita, warna tema kemasan, hingga penyematan logo perusahaan. Setiap pesanan diproses dengan kontrol kualitas ketat dan pengiriman aman tepat waktu.</p>
+          <div class="hl-guarantee-panel" id="panel-deskripsi" role="tabpanel" aria-labelledby="tab-deskripsi">
+            <h2 class="hl-guarantee-heading">Deskripsi Paket</h2>
+            <div class="hl-detail-desc">
+              <p class="hl-desc-kicker">HARAYA HAMPERS — PREMIUM SERIES</p>
+              <p class="hl-desc-subhead">KEMASAN HARDBOX MAGNETIK &amp; KURASI PRODUK ARTISAN TERPILIH</p>
+              <p>Hampers Premium Lebaran dirancang khusus untuk menghadirkan kesan istimewa sejak pandangan pertama. Menggunakan hardbox magnetik kokoh berpadu pita satin elegan, setiap kotak disusun rapi untuk menjaga keamanan sekaligus estetika saat diterima oleh keluarga besar, kolega senior, maupun mitra bisnis VVIP.</p>
+              <p>Di dalamnya terdapat perpaduan kurma sukari premium yang lembut, aneka kue kering artisan berbahan butter pilihan seperti nastar, kastengel, dan putri salju, serta minuman sparkling grape atau teh pilihan yang melengkapi momen silaturahmi Idulfitri.</p>
+              <div class="hl-desc-extra is-collapsed" id="descExtraBody">
+                <p>Untuk kebutuhan relasi bisnis maupun instansi, paket ini juga mendukung personalisasi kartu ucapan resmi serta penyesuaian pita, warna tema kemasan, hingga penyematan logo perusahaan. Setiap pesanan diproses dengan kontrol kualitas ketat dan pengiriman aman tepat waktu.</p>
+              </div>
             </div>
-          </div>
-          <div class="hl-detail-toggle-wrap">
-            <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="descExtraBody">Selengkapnya</button>
+            <div class="hl-detail-toggle-wrap">
+              <button type="button" class="hl-detail-toggle-btn" aria-expanded="false" aria-controls="descExtraBody">Selengkapnya</button>
+            </div>
           </div>
         </div>
       </div>
