@@ -8,6 +8,7 @@ Aturan ini wajib dipatuhi setiap kali membuat artikel baru atau memperbarui arti
   - Tidak boleh ada dua artikel blog yang memiliki `<title>`, `<h1>`, `headline`, atau target kata kunci utama yang sama/tumpang tindih.
   - Setiap artikel harus memiliki *search intent* dan sudut pembahasan yang unik (contoh: panduan kurasi, daftar ide bernomor, perbandingan alokasi budget, kriteria pemilihan vendor/produsen, alur/checklist pemesanan, atau panduan teknis material/kemasan).
   - Sinkronkan `<title>`, `meta[property="og:title"]`, `meta[name="twitter:title"]`, `<h1>`, dan JSON-LD `headline` secara konsisten (HTML entitas `&amp;` pada tag HTML, karakter `&` polos pada string JSON-LD).
+  - **Dilarang menggunakan tanda titik dua (`:`) pada judul artikel** (`<title>`, `meta[property="og:title"]`, `meta[name="twitter:title"]`, `<h1>`, breadcrumb `aria-current="page"`, JSON-LD `headline` & `BreadcrumbList` posisi 3, `.hl-related-card__title`, dan kartu `.hl-card__title` di `blog.html`). Gunakan kata penghubung alami seperti *untuk*, *dengan*, *dari*, atau *dan* agar judul tetap mengalir tanpa tanda titik dua.
 
 ## 2. Struktur Konten, SEO/AEO/GEO & Penulis
 - **Penulis resmi**: Gunakan **Laudya Regina Julia** (`Content Writer & Konsultan Hampers Lebaran`) dengan foto `../assets/images/foto-regina.webp` pada `.hl-author-byline` (di atas `<article>`) dan `.hl-author-bio` (di luar `</article>`).

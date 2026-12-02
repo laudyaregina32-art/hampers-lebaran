@@ -43,7 +43,35 @@ for (const f of files) {
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]?.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() || '';
   const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]?.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() || '';
 
-  // 1. Exact duplicate title / H1 check
+  // 1. Exact duplicate title / H1 check & disallow colons (:) in titles
+  const ogTitle = (html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i) || [])[1]?.replace(/&amp;/g, '&').trim() || '';
+  const twTitle = (html.match(/<meta\s+name="twitter:title"\s+content="([^"]*)"/i) || [])[1]?.replace(/&amp;/g, '&').trim() || '';
+  const crumbTitle = (html.match(/<li><span aria-current="page">([\s\S]*?)<\/span><\/li>/i) || [])[1]?.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() || '';
+  if (title.includes(':') || h1.includes(':') || ogTitle.includes(':') || twTitle.includes(':') || crumbTitle.includes(':')) {
+    console.error(`[ERROR] Colon (:) found in title/heading/meta/breadcrumb of ${f}`);
+    errors++;
+  }
+  for (const [, raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+    try {
+      const obj = JSON.parse(raw);
+      const nodes = obj['@graph'] || [obj];
+      for (const n of nodes) {
+        if (n['@type'] === 'BlogPosting' && n.headline?.includes(':')) {
+          console.error(`[ERROR] Colon (:) found in JSON-LD BlogPosting.headline of ${f}: "${n.headline}"`);
+          errors++;
+        }
+        if (n['@type'] === 'BreadcrumbList' && Array.isArray(n.itemListElement)) {
+          for (const el of n.itemListElement) {
+            if (el.position === 3 && el.name?.includes(':')) {
+              console.error(`[ERROR] Colon (:) found in JSON-LD BreadcrumbList item 3 of ${f}: "${el.name}"`);
+              errors++;
+            }
+          }
+        }
+      }
+    } catch {}
+  }
+
   if (titles.has(title)) {
     console.error(`[ERROR] Duplicate <title> in ${f} and ${titles.get(title)}: "${title}"`);
     errors++;
@@ -112,7 +140,12 @@ for (const f of files) {
   }
   for (const [, href, inner] of cards) {
     const cat = (inner.match(/<p class="hl-related-card__cat">([\s\S]*?)<\/p>/) || [])[1] || '';
+    const relTitle = (inner.match(/<p class="hl-related-card__title">([\s\S]*?)<\/p>/) || [])[1]?.replace(/\s+/g, ' ').trim() || '';
     const cta = (inner.match(/<span class="hl-related-card__cta">([\s\S]*?)<\/span>/) || [])[1] || '';
+    if (relTitle.includes(':')) {
+      console.error(`[ERROR] ${f} related card ${href} title contains colon (:): "${relTitle}"`);
+      errors++;
+    }
     if (/cluster|pilar|bull/i.test(cat) || !/\d{4}/.test(cat)) {
       console.error(`[ERROR] ${f} related card ${href} invalid cat meta: "${cat}"`);
       errors++;
@@ -149,6 +182,15 @@ for (let i = 0; i < tokenEntries.length; i++) {
       console.error(`[ERROR] Potential keyword cannibalization (jaccard=${jaccard.toFixed(2)}, shared=[${shared.join(', ')}]): ${a.file} vs ${b.file}`);
       errors++;
     }
+  }
+}
+
+// 9. No colons (:) in blog.html card titles
+for (const [, cardTitle] of blogHtml.matchAll(/<h3 class="hl-card__title">([\s\S]*?)<\/h3>/g)) {
+  const cleanCardTitle = cardTitle.replace(/\s+/g, ' ').trim();
+  if (cleanCardTitle.includes(':')) {
+    console.error(`[ERROR] Colon (:) found in blog.html card title: "${cleanCardTitle}"`);
+    errors++;
   }
 }
 
