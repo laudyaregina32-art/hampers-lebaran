@@ -915,5 +915,5 @@ small, .small, .hl-small-text, .hl-caption, .hl-footer__copy, .hl-footer__desc, 
   border-radius: 10px;
 }
 .hl-article-body a:not(.hl-btn):not(.hl-btn-primary):not(.hl-btn-outline):not(.hl-btn-wa) {
-  font-weight: 700;
+  font-weight: 700 !important;
 }
