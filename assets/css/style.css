@@ -914,3 +914,6 @@ small, .small, .hl-small-text, .hl-caption, .hl-footer__copy, .hl-footer__desc, 
 .hl-footer img[src*="logo.webp"] {
   border-radius: 10px;
 }
+.hl-article-body a:not(.hl-btn):not(.hl-btn-primary):not(.hl-btn-outline):not(.hl-btn-wa) {
+  font-weight: 700;
+}
