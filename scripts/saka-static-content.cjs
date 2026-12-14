@@ -2,12 +2,93 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { renderArticleLinks } = require('./saka-article-links.cjs');
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const assetPattern = /^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|png|webp)$/;
 const excluded = new Set(['scripts', 'api', 'node_modules', 'saka-dist', 'scratch', 'seo-audit', '_source']);
 const styles = '.saka-content{max-width:1120px;margin:3rem auto;padding:0 1.25rem}.saka-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.saka-card{border:1px solid #8885;padding:1rem;border-radius:.75rem}.saka-content img{display:block;width:100%;max-width:640px;height:auto;border-radius:.5rem}.saka-body{white-space:pre-wrap;overflow-wrap:anywhere}';
+
+const productCardClasses = new Set(['hl-package-item', 'hl-card', 'package-card-v3', 'card-wd', 'lb-card', 'package-card', 'saka-card']);
+const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+
+function productLink(href, relative, site, deleted) {
+  try {
+    const url = new URL(href, 'https://' + site.domain + '/' + relative);
+    const target = url.pathname.replace(/\/$/, '').replace(/\.html$/i, '');
+    return url.protocol === 'https:' && url.host.replace(/^www\./, '') === site.domain && deleted.has(target);
+  } catch {
+    return false;
+  }
+}
+
+function removeProductLinks(html, relative, site, deleted) {
+  const matches = href => typeof href === 'string' && productLink(href, relative, site, deleted);
+  const stack = [];
+  const ranges = [];
+  const tags = /<!--[\s\S]*?-->|<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)\s*>|<\/?([a-z][\w:-]*)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
+  for (const token of html.matchAll(tags)) {
+    if (!token[1]) continue;
+    const tag = token[1].toLowerCase();
+    if (token[0].startsWith('</')) {
+      const index = stack.findLastIndex(node => node.tag === tag);
+      if (index < 0) continue;
+      const node = stack[index];
+      stack.length = index;
+      if (node.remove) {
+        const end = token.index + token[0].length;
+        ranges.push({ start: node.start, end, replacement: node.unwrap ? html.slice(node.openEnd, token.index) : '' });
+      }
+      continue;
+    }
+    if (voidTags.has(tag) || token[0].endsWith('/>')) continue;
+    const classes = /\sclass\s*=\s*(["'])(.*?)\1/is.exec(token[0])?.[2].split(/\s+/) ?? [];
+    const node = { tag, start: token.index, openEnd: token.index + token[0].length, card: classes.some(name => productCardClasses.has(name)), column: classes.some(name => /^col(?:-|$)/.test(name)) };
+    if (tag === 'a' && matches(/\shref\s*=\s*(["'])(.*?)\1/is.exec(token[0])?.[2])) {
+      const card = stack.findLastIndex(ancestor => ancestor.card);
+      if (card >= 0) {
+        const wrapper = stack[card - 1];
+        const element = stack[card];
+        const before = wrapper && html.slice(wrapper.openEnd, element.start).trim();
+        const target = wrapper?.column && !before ? wrapper : element;
+        target.remove = true;
+      } else {
+        const parent = stack.at(-1);
+        const target = parent?.tag === 'li' && !html.slice(parent.openEnd, node.start).trim() ? parent : node;
+        target.remove = true;
+        target.unwrap = target === node && !classes.some(name => name === 'btn' || productCardClasses.has(name));
+      }
+    }
+    stack.push(node);
+  }
+  let result = '';
+  let offset = 0;
+  for (const range of ranges.sort((left, right) => left.start - right.start || right.end - left.end)) {
+    if (range.start < offset) continue;
+    result += html.slice(offset, range.start) + range.replacement;
+    offset = range.end;
+  }
+  result += html.slice(offset);
+  return result.replace(/(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script\s*>)/gi, (whole, opening, raw, closing) => {
+    if (![...deleted].some(target => raw.includes(target))) return whole;
+    let schema;
+    try {
+      schema = JSON.parse(raw);
+    } catch {
+      return whole;
+    }
+    const targetsProduct = item => item && typeof item === 'object' && [item.url, item['@id'], item.item, item.item?.url].some(matches);
+    const prune = value => {
+      if (Array.isArray(value)) return value.filter(item => !targetsProduct(item)).map(prune);
+      if (value && typeof value === 'object') {
+        for (const key of Object.keys(value)) value[key] = prune(value[key]);
+      }
+      return value;
+    };
+    return opening + '\n' + JSON.stringify(prune(schema), null, 2).replaceAll('<', '\\u003c') + '\n' + closing;
+  });
+}
 
 function renderItem(root, site, type, slug, item) {
   const product = type === 'products';
@@ -31,7 +112,9 @@ function renderItem(root, site, type, slug, item) {
   const url = `/${folder}/${slug}`;
   const canonical = `https://${site.domain}${url}`;
   const card = `<article class="saka-card">${image}<h3><a href="${url}">${escape(title)}</a></h3><p>${escape(summary)}</p>${price}</article>`;
-  const page = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(item.meta_title || title)} | ${escape(site.name)}</title><meta name="description" content="${escape(item.meta_description || summary || title)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="${escape(site.stylesheet)}"><style>${styles}</style></head><body><main class="saka-content"><nav aria-label="Navigasi"><a href="/">Beranda</a> · <a href="/${site.products}">Katalog</a> · <a href="/blog">Blog</a></nav><h1>${escape(title)}</h1>${image}${price}<div class="saka-body">${escape(product ? item.description : item.content)}</div></main></body></html>`;
+  const { body, related } = product ? { body: escape(item.description), related: '' }
+    : renderArticleLinks(item.content, item.internal_links, site.domain, escape);
+  const page = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(item.meta_title || title)} | ${escape(site.name)}</title><meta name="description" content="${escape(item.meta_description || summary || title)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="${escape(site.stylesheet)}"><style>${styles}</style></head><body><main class="saka-content"><nav aria-label="Navigasi"><a href="/">Beranda</a> · <a href="/${site.products}">Katalog</a> · <a href="/blog">Blog</a></nav><h1>${escape(title)}</h1>${image}${price}<div class="saka-body">${body}</div>${related}</main></body></html>`;
   return { relative, canonical, card, page };
 }
 
@@ -42,6 +125,14 @@ function build(root, site, output = path.join(root, 'saka-dist'), manifest = JSO
   const products = Object.entries(manifest.products).map(([slug, item]) => renderItem(root, site, 'products', slug, item));
   const articles = Object.entries(manifest.articles).map(([slug, item]) => renderItem(root, site, 'articles', slug, item));
 
+  const deletedProducts = manifest.deletedProducts ?? [];
+  if (!Array.isArray(deletedProducts) || !deletedProducts.every(slug => typeof slug === 'string' && slugPattern.test(slug)
+    && !['index', 'blog', 'paket', 'produk'].includes(slug) && !Object.hasOwn(manifest.products, slug)
+    && fs.statSync(path.join(root, site.products, slug + '.html'), { throwIfNoEntry: false })?.isFile())) {
+    throw new Error('Invalid deleted products');
+  }
+  const deleted = new Set(deletedProducts.map(slug => '/' + site.products + '/' + slug));
+
   function copy(from, to) {
     fs.mkdirSync(to, { recursive: true });
     for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
@@ -49,7 +140,20 @@ function build(root, site, output = path.join(root, 'saka-dist'), manifest = JSO
       const input = path.join(from, entry.name);
       const destination = path.join(to, entry.name);
       if (entry.isDirectory()) copy(input, destination);
-      else if (entry.isFile()) fs.copyFileSync(input, destination);
+      else if (entry.isFile()) {
+        const relative = path.relative(root, input).split(path.sep).join('/');
+        if (deleted.has('/' + relative.replace(/\.html$/, ''))) continue;
+        if (deleted.size && relative.endsWith('.html')) {
+          const html = fs.readFileSync(input, 'utf8');
+          fs.writeFileSync(destination, removeProductLinks(html, relative, site, deleted));
+        } else if (deleted.size && relative === 'sitemap.xml') {
+          const sitemap = fs.readFileSync(input, 'utf8');
+          fs.writeFileSync(destination, sitemap.replace(/<url\b[^>]*>[\s\S]*?<\/url>/gi, item => {
+            const link = /<loc>([^<]+)<\/loc>/i.exec(item)?.[1].trim();
+            return link && productLink(link, relative, site, deleted) ? '' : item;
+          }));
+        } else fs.copyFileSync(input, destination);
+      }
     }
   }
   if (fs.existsSync(output)) throw new Error('Build output already exists');
