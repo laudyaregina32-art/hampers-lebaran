@@ -1,6 +1,6 @@
 # 📊 Laporan Audit Structured Data & JSON-LD
 **Proyek:** Hampers Lebaran (*hamperslebaran.biz.id*)  
-**Tanggal Audit:** 2026-12-16 06:02:48 WIB  
+**Tanggal Audit:** 2026-12-16 07:24:46 WIB  
 **Engine Validasi:** `@adobe/structured-data-validator` v1.7.0, `@marbec/web-auto-extractor` v2.2.1, & Schema.org Specification  
 
 ---
@@ -16,8 +16,8 @@
 
 | Metrik Audit | Nilai | Status |
 | :--- | :---: | :--- |
-| **Total File HTML Di-scan** | **119** | Tercover seluruhnya secara rekursif |
-| **Halaman dengan JSON-LD** | **118** | Halaman utama, produk, blog, & info |
+| **Total File HTML Di-scan** | **120** | Tercover seluruhnya secara rekursif |
+| **Halaman dengan JSON-LD** | **119** | Halaman utama, produk, blog, & info |
 | **Total Error Kritis (Errors)** | **0** | ✅ 0 Error (Sintaks valid & bersih) |
 | **Total Warnings / Saran Optimasi** | **156** | ⚠️ Properti rekomendasi Google & penempatan skema |
 | **Status Kesiapan SERP Lokal** | **Sangat Baik (Siap Optimasi)** | Struktur data valid & siap tahap penyempurnaan |
@@ -30,16 +30,16 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 | Tipe Schema (@type) | Jumlah Halaman Terkait | Peruntukan Halaman |
 | :--- | :---: | :--- |
-| `ListItem` | 118 | Navigasi & Hierarki Breadcrumb |
-| `BreadcrumbList` | 117 | Navigasi & Hierarki Breadcrumb |
-| `WebPage` | 108 | Struktur Halaman Web |
-| `FAQPage` | 105 | Halaman Tanya Jawab Interaktif |
-| `Question` | 105 | Halaman Tanya Jawab Interaktif |
-| `Answer` | 105 | Halaman Tanya Jawab Interaktif |
-| `Organization` | 91 | Identitas Bisnis & Brand |
-| `ImageObject` | 79 | Entitas Pendukung |
-| `Person` | 77 | Entitas Pendukung |
-| `BlogPosting` | 73 | Artikel Blog & Edukasi |
+| `ListItem` | 119 | Navigasi & Hierarki Breadcrumb |
+| `BreadcrumbList` | 118 | Navigasi & Hierarki Breadcrumb |
+| `WebPage` | 109 | Struktur Halaman Web |
+| `FAQPage` | 106 | Halaman Tanya Jawab Interaktif |
+| `Question` | 106 | Halaman Tanya Jawab Interaktif |
+| `Answer` | 106 | Halaman Tanya Jawab Interaktif |
+| `Organization` | 92 | Identitas Bisnis & Brand |
+| `ImageObject` | 80 | Entitas Pendukung |
+| `Person` | 78 | Entitas Pendukung |
+| `BlogPosting` | 74 | Artikel Blog & Edukasi |
 | `Thing` | 42 | Entitas Pendukung |
 | `WebSite` | 32 | Struktur Halaman Web |
 | `Article` | 16 | Artikel Blog & Edukasi |
@@ -344,6 +344,15 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 - **Status**: 🟢 **VALID**
 - **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-kekinian`
 - **Tipe Schema**: `BlogPosting`, `ImageObject`, `Person`, `Organization`, `WebPage`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
+- **Jumlah Blok JSON-LD**: 1
+
+---
+
+### 📄 [blog/hampers-lebaran-klien-mitra-bisnis-strategis.html](file:///C:/Users/ASUS/Downloads/hampers-lebaran-main/hampers-lebaran-main/blog/hampers-lebaran-klien-mitra-bisnis-strategis.html)
+
+- **Status**: 🟢 **VALID**
+- **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-klien-mitra-bisnis-strategis`
+- **Tipe Schema**: `WebPage`, `ImageObject`, `Person`, `Organization`, `BlogPosting`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
 - **Jumlah Blok JSON-LD**: 1
 
 ---
