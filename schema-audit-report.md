@@ -1,6 +1,6 @@
 # 📊 Laporan Audit Structured Data & JSON-LD
 **Proyek:** Hampers Lebaran (*hamperslebaran.biz.id*)  
-**Tanggal Audit:** 2026-12-17 05:46:40 WIB  
+**Tanggal Audit:** 2026-12-17 06:50:01 WIB  
 **Engine Validasi:** `@adobe/structured-data-validator` v1.7.0, `@marbec/web-auto-extractor` v2.2.1, & Schema.org Specification  
 
 ---
@@ -16,10 +16,10 @@
 
 | Metrik Audit | Nilai | Status |
 | :--- | :---: | :--- |
-| **Total File HTML Di-scan** | **124** | Tercover seluruhnya secara rekursif |
-| **Halaman dengan JSON-LD** | **123** | Halaman utama, produk, blog, & info |
+| **Total File HTML Di-scan** | **125** | Tercover seluruhnya secara rekursif |
+| **Halaman dengan JSON-LD** | **124** | Halaman utama, produk, blog, & info |
 | **Total Error Kritis (Errors)** | **0** | ✅ 0 Error (Sintaks valid & bersih) |
-| **Total Warnings / Saran Optimasi** | **160** | ⚠️ Properti rekomendasi Google & penempatan skema |
+| **Total Warnings / Saran Optimasi** | **163** | ⚠️ Properti rekomendasi Google & penempatan skema |
 | **Status Kesiapan SERP Lokal** | **Sangat Baik (Siap Optimasi)** | Struktur data valid & siap tahap penyempurnaan |
 
 ---
@@ -30,16 +30,16 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 | Tipe Schema (@type) | Jumlah Halaman Terkait | Peruntukan Halaman |
 | :--- | :---: | :--- |
-| `ListItem` | 123 | Navigasi & Hierarki Breadcrumb |
-| `BreadcrumbList` | 122 | Navigasi & Hierarki Breadcrumb |
-| `WebPage` | 113 | Struktur Halaman Web |
-| `FAQPage` | 112 | Halaman Tanya Jawab Interaktif |
-| `Question` | 112 | Halaman Tanya Jawab Interaktif |
-| `Answer` | 112 | Halaman Tanya Jawab Interaktif |
-| `Organization` | 96 | Identitas Bisnis & Brand |
-| `ImageObject` | 84 | Entitas Pendukung |
-| `Person` | 82 | Entitas Pendukung |
-| `BlogPosting` | 78 | Artikel Blog & Edukasi |
+| `ListItem` | 124 | Navigasi & Hierarki Breadcrumb |
+| `BreadcrumbList` | 123 | Navigasi & Hierarki Breadcrumb |
+| `WebPage` | 114 | Struktur Halaman Web |
+| `FAQPage` | 113 | Halaman Tanya Jawab Interaktif |
+| `Question` | 113 | Halaman Tanya Jawab Interaktif |
+| `Answer` | 113 | Halaman Tanya Jawab Interaktif |
+| `Organization` | 97 | Identitas Bisnis & Brand |
+| `ImageObject` | 85 | Entitas Pendukung |
+| `Person` | 83 | Entitas Pendukung |
+| `BlogPosting` | 79 | Artikel Blog & Edukasi |
 | `Thing` | 42 | Entitas Pendukung |
 | `WebSite` | 32 | Struktur Halaman Web |
 | `Article` | 16 | Artikel Blog & Edukasi |
@@ -291,6 +291,27 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 - **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-berkesan-relasi-bisnis`
 - **Tipe Schema**: `BlogPosting`, `ImageObject`, `Person`, `Organization`, `WebPage`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
 - **Jumlah Blok JSON-LD**: 1
+
+---
+
+### 📄 [blog/hampers-lebaran-custom-branding-perusahaan.html](file:///C:/Users/ASUS/Downloads/hampers-lebaran-main/hampers-lebaran-main/blog/hampers-lebaran-custom-branding-perusahaan.html)
+
+- **Status**: 🟡 **WARNING**
+- **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-custom-branding-perusahaan`
+- **Tipe Schema**: `WebPage`, `ImageObject`, `Person`, `Organization`, `BlogPosting`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
+- **Jumlah Blok JSON-LD**: 1
+
+#### ⚠️ Peringatan & Rekomendasi Validator (3)
+| Kategori | Bidang/Properti | Keterangan Masalah |
+| :--- | :--- | :--- |
+| placeholder | `@graph[6].mainEntity[2].acceptedAnswer.text` | Indikator dummy/TODO: "Kirim panduan brand beserta kode Pantone, CMYK, atau HEX, lalu minta contoh bahan atau dummy fisik. Bandingkan contoh tersebut di bawah cahaya siang, bukan hanya di layar. Setujui warna secara tertulis sebelum produksi massal karena setiap material menyerap tinta secara berbeda." |
+| placeholder | `@graph[6].mainEntity[4].acceptedAnswer.text` | Indikator dummy/TODO: "Lama approval desain tidak dipublikasikan sebagai angka tetap karena bergantung pada jumlah revisi, kecepatan persetujuan internal, dan jenis kustomisasi. Minta jadwal tertulis berisi batas kirim brief, mockup, dummy, persetujuan akhir, dan pengiriman. Tunjuk satu penanggung jawab persetujuan agar revisi tidak berulang." |
+| placeholder | `@graph[6].mainEntity[5].acceptedAnswer.text` | Indikator dummy/TODO: "Hasil branding dapat diperiksa melalui dummy atau sampel. Untuk pemesanan korporat skala besar, dummy hampers dapat disediakan setelah penawaran kerja sama disepakati. Periksa posisi logo, warna foil, teks pita, ejaan kartu ucapan, dan susunan isi sebelum memberikan persetujuan produksi." |
+
+#### 💡 Saran Tindakan Perbaikan
+- Ganti nilai placeholder "Kirim panduan brand beserta kode Pantone, CMYK, atau HEX, lalu minta contoh bahan atau dummy fisik. Bandingkan contoh tersebut di bawah cahaya siang, bukan hanya di layar. Setujui warna secara tertulis sebelum produksi massal karena setiap material menyerap tinta secara berbeda." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
+- Ganti nilai placeholder "Lama approval desain tidak dipublikasikan sebagai angka tetap karena bergantung pada jumlah revisi, kecepatan persetujuan internal, dan jenis kustomisasi. Minta jadwal tertulis berisi batas kirim brief, mockup, dummy, persetujuan akhir, dan pengiriman. Tunjuk satu penanggung jawab persetujuan agar revisi tidak berulang." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
+- Ganti nilai placeholder "Hasil branding dapat diperiksa melalui dummy atau sampel. Untuk pemesanan korporat skala besar, dummy hampers dapat disediakan setelah penawaran kerja sama disepakati. Periksa posisi logo, warna foil, teks pita, ejaan kartu ucapan, dan susunan isi sebelum memberikan persetujuan produksi." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
 
 ---
 
