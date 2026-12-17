@@ -1,6 +1,6 @@
 # 📊 Laporan Audit Structured Data & JSON-LD
 **Proyek:** Hampers Lebaran (*hamperslebaran.biz.id*)  
-**Tanggal Audit:** 2026-12-17 02:14:24 WIB  
+**Tanggal Audit:** 2026-12-17 05:46:40 WIB  
 **Engine Validasi:** `@adobe/structured-data-validator` v1.7.0, `@marbec/web-auto-extractor` v2.2.1, & Schema.org Specification  
 
 ---
@@ -33,9 +33,9 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 | `ListItem` | 123 | Navigasi & Hierarki Breadcrumb |
 | `BreadcrumbList` | 122 | Navigasi & Hierarki Breadcrumb |
 | `WebPage` | 113 | Struktur Halaman Web |
-| `FAQPage` | 110 | Halaman Tanya Jawab Interaktif |
-| `Question` | 110 | Halaman Tanya Jawab Interaktif |
-| `Answer` | 110 | Halaman Tanya Jawab Interaktif |
+| `FAQPage` | 112 | Halaman Tanya Jawab Interaktif |
+| `Question` | 112 | Halaman Tanya Jawab Interaktif |
+| `Answer` | 112 | Halaman Tanya Jawab Interaktif |
 | `Organization` | 96 | Identitas Bisnis & Brand |
 | `ImageObject` | 84 | Entitas Pendukung |
 | `Person` | 82 | Entitas Pendukung |
@@ -1238,7 +1238,7 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 - **Status**: 🟢 **VALID**
 - **Canonical Link**: `https://hamperslebaran.biz.id/paket`
-- **Tipe Schema**: `CollectionPage`, `WebSite`, `BreadcrumbList`, `ListItem`, `ItemList`
+- **Tipe Schema**: `CollectionPage`, `WebSite`, `BreadcrumbList`, `ListItem`, `ItemList`, `FAQPage`, `Question`, `Answer`
 - **Jumlah Blok JSON-LD**: 1
 
 ---
@@ -1310,7 +1310,7 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 - **Status**: 🟢 **VALID**
 - **Canonical Link**: `https://hamperslebaran.biz.id/portofolio`
-- **Tipe Schema**: `CollectionPage`, `WebSite`, `BreadcrumbList`, `ListItem`
+- **Tipe Schema**: `CollectionPage`, `WebSite`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
 - **Jumlah Blok JSON-LD**: 1
 
 ---
