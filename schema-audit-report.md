@@ -1,6 +1,6 @@
 # 📊 Laporan Audit Structured Data & JSON-LD
 **Proyek:** Hampers Lebaran (*hamperslebaran.biz.id*)  
-**Tanggal Audit:** 2026-12-17 01:22:24 WIB  
+**Tanggal Audit:** 2026-12-17 01:34:56 WIB  
 **Engine Validasi:** `@adobe/structured-data-validator` v1.7.0, `@marbec/web-auto-extractor` v2.2.1, & Schema.org Specification  
 
 ---
@@ -16,10 +16,10 @@
 
 | Metrik Audit | Nilai | Status |
 | :--- | :---: | :--- |
-| **Total File HTML Di-scan** | **122** | Tercover seluruhnya secara rekursif |
-| **Halaman dengan JSON-LD** | **121** | Halaman utama, produk, blog, & info |
+| **Total File HTML Di-scan** | **123** | Tercover seluruhnya secara rekursif |
+| **Halaman dengan JSON-LD** | **122** | Halaman utama, produk, blog, & info |
 | **Total Error Kritis (Errors)** | **0** | ✅ 0 Error (Sintaks valid & bersih) |
-| **Total Warnings / Saran Optimasi** | **156** | ⚠️ Properti rekomendasi Google & penempatan skema |
+| **Total Warnings / Saran Optimasi** | **160** | ⚠️ Properti rekomendasi Google & penempatan skema |
 | **Status Kesiapan SERP Lokal** | **Sangat Baik (Siap Optimasi)** | Struktur data valid & siap tahap penyempurnaan |
 
 ---
@@ -30,16 +30,16 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 | Tipe Schema (@type) | Jumlah Halaman Terkait | Peruntukan Halaman |
 | :--- | :---: | :--- |
-| `ListItem` | 121 | Navigasi & Hierarki Breadcrumb |
-| `BreadcrumbList` | 120 | Navigasi & Hierarki Breadcrumb |
-| `WebPage` | 111 | Struktur Halaman Web |
-| `FAQPage` | 108 | Halaman Tanya Jawab Interaktif |
-| `Question` | 108 | Halaman Tanya Jawab Interaktif |
-| `Answer` | 108 | Halaman Tanya Jawab Interaktif |
-| `Organization` | 94 | Identitas Bisnis & Brand |
-| `ImageObject` | 82 | Entitas Pendukung |
-| `Person` | 80 | Entitas Pendukung |
-| `BlogPosting` | 76 | Artikel Blog & Edukasi |
+| `ListItem` | 122 | Navigasi & Hierarki Breadcrumb |
+| `BreadcrumbList` | 121 | Navigasi & Hierarki Breadcrumb |
+| `WebPage` | 112 | Struktur Halaman Web |
+| `FAQPage` | 109 | Halaman Tanya Jawab Interaktif |
+| `Question` | 109 | Halaman Tanya Jawab Interaktif |
+| `Answer` | 109 | Halaman Tanya Jawab Interaktif |
+| `Organization` | 95 | Identitas Bisnis & Brand |
+| `ImageObject` | 83 | Entitas Pendukung |
+| `Person` | 81 | Entitas Pendukung |
+| `BlogPosting` | 77 | Artikel Blog & Edukasi |
 | `Thing` | 42 | Entitas Pendukung |
 | `WebSite` | 32 | Struktur Halaman Web |
 | `Article` | 16 | Artikel Blog & Edukasi |
@@ -435,6 +435,28 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 - **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-murah`
 - **Tipe Schema**: `BlogPosting`, `ImageObject`, `Thing`, `Person`, `Organization`, `WebPage`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
 - **Jumlah Blok JSON-LD**: 1
+
+---
+
+### 📄 [blog/hampers-lebaran-premium-nasabah-prioritas-perbankan.html](file:///C:/Users/ASUS/Downloads/hampers-lebaran-main/hampers-lebaran-main/blog/hampers-lebaran-premium-nasabah-prioritas-perbankan.html)
+
+- **Status**: 🟡 **WARNING**
+- **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-premium-nasabah-prioritas-perbankan`
+- **Tipe Schema**: `WebPage`, `ImageObject`, `Person`, `Organization`, `BlogPosting`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
+- **Jumlah Blok JSON-LD**: 1
+
+#### ⚠️ Peringatan & Rekomendasi Validator (4)
+| Kategori | Bidang/Properti | Keterangan Masalah |
+| :--- | :--- | :--- |
+| placeholder | `@graph[0].description` | Indikator dummy/TODO: "Hampers lebaran premium untuk nasabah prioritas perbankan dengan tumbler grafir logo, leather notebook, dan hardbox. Minta dummy sampel sekarang." |
+| placeholder | `@graph[4].description` | Indikator dummy/TODO: "Hampers lebaran premium untuk nasabah prioritas perbankan dengan tumbler grafir logo, leather notebook, dan hardbox. Minta dummy sampel sekarang." |
+| placeholder | `@graph[6].mainEntity[1].acceptedAnswer.text` | Indikator dummy/TODO: "Tumbler bisa dilogo dengan laser engraving, teknik yang tercantum pada katalog Custom hamperslebaran.biz.id bersama mug keramik dan notebook. Metode branding notebook, termasuk leather notebook, dikonfirmasi saat penyusunan dummy sampel, sehingga posisi, ukuran, dan warna logo bank dapat disetujui lebih dulu sebelum produksi massal." |
+| placeholder | `@graph[6].mainEntity[2].acceptedAnswer.text` | Indikator dummy/TODO: "Citra bank terjaga lewat hardbox berfinishing rapi, palet warna dan logo sesuai pedoman identitas bank, serta kartu ucapan bertanda tangan pimpinan. Hindari logo berukuran berlebihan dan kemasan murahan. Dummy sampel membantu tim Marketing dan PR menilai kualitas fisik sebelum paket diproduksi untuk seluruh nasabah." |
+
+#### 💡 Saran Tindakan Perbaikan
+- Ganti nilai placeholder "Hampers lebaran premium untuk nasabah prioritas perbankan dengan tumbler grafir logo, leather notebook, dan hardbox. Minta dummy sampel sekarang." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
+- Ganti nilai placeholder "Tumbler bisa dilogo dengan laser engraving, teknik yang tercantum pada katalog Custom hamperslebaran.biz.id bersama mug keramik dan notebook. Metode branding notebook, termasuk leather notebook, dikonfirmasi saat penyusunan dummy sampel, sehingga posisi, ukuran, dan warna logo bank dapat disetujui lebih dulu sebelum produksi massal." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
+- Ganti nilai placeholder "Citra bank terjaga lewat hardbox berfinishing rapi, palet warna dan logo sesuai pedoman identitas bank, serta kartu ucapan bertanda tangan pimpinan. Hindari logo berukuran berlebihan dan kemasan murahan. Dummy sampel membantu tim Marketing dan PR menilai kualitas fisik sebelum paket diproduksi untuk seluruh nasabah." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
 
 ---
 
