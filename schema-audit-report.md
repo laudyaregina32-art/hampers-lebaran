@@ -1,6 +1,6 @@
 # 📊 Laporan Audit Structured Data & JSON-LD
 **Proyek:** Hampers Lebaran (*hamperslebaran.biz.id*)  
-**Tanggal Audit:** 2026-12-18 05:58:56 WIB  
+**Tanggal Audit:** 2026-12-21 02:26:55 WIB  
 **Engine Validasi:** `@adobe/structured-data-validator` v1.7.0, `@marbec/web-auto-extractor` v2.2.1, & Schema.org Specification  
 
 ---
@@ -16,8 +16,8 @@
 
 | Metrik Audit | Nilai | Status |
 | :--- | :---: | :--- |
-| **Total File HTML Di-scan** | **128** | Tercover seluruhnya secara rekursif |
-| **Halaman dengan JSON-LD** | **127** | Halaman utama, produk, blog, & info |
+| **Total File HTML Di-scan** | **129** | Tercover seluruhnya secara rekursif |
+| **Halaman dengan JSON-LD** | **128** | Halaman utama, produk, blog, & info |
 | **Total Error Kritis (Errors)** | **0** | ✅ 0 Error (Sintaks valid & bersih) |
 | **Total Warnings / Saran Optimasi** | **163** | ⚠️ Properti rekomendasi Google & penempatan skema |
 | **Status Kesiapan SERP Lokal** | **Sangat Baik (Siap Optimasi)** | Struktur data valid & siap tahap penyempurnaan |
@@ -30,16 +30,16 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 | Tipe Schema (@type) | Jumlah Halaman Terkait | Peruntukan Halaman |
 | :--- | :---: | :--- |
-| `ListItem` | 127 | Navigasi & Hierarki Breadcrumb |
-| `BreadcrumbList` | 126 | Navigasi & Hierarki Breadcrumb |
-| `WebPage` | 117 | Struktur Halaman Web |
-| `FAQPage` | 116 | Halaman Tanya Jawab Interaktif |
-| `Question` | 116 | Halaman Tanya Jawab Interaktif |
-| `Answer` | 116 | Halaman Tanya Jawab Interaktif |
-| `Organization` | 100 | Identitas Bisnis & Brand |
-| `ImageObject` | 88 | Entitas Pendukung |
-| `Person` | 86 | Entitas Pendukung |
-| `BlogPosting` | 82 | Artikel Blog & Edukasi |
+| `ListItem` | 128 | Navigasi & Hierarki Breadcrumb |
+| `BreadcrumbList` | 127 | Navigasi & Hierarki Breadcrumb |
+| `WebPage` | 118 | Struktur Halaman Web |
+| `FAQPage` | 117 | Halaman Tanya Jawab Interaktif |
+| `Question` | 117 | Halaman Tanya Jawab Interaktif |
+| `Answer` | 117 | Halaman Tanya Jawab Interaktif |
+| `Organization` | 101 | Identitas Bisnis & Brand |
+| `ImageObject` | 89 | Entitas Pendukung |
+| `Person` | 87 | Entitas Pendukung |
+| `BlogPosting` | 83 | Artikel Blog & Edukasi |
 | `Thing` | 42 | Entitas Pendukung |
 | `WebSite` | 32 | Struktur Halaman Web |
 | `Article` | 16 | Artikel Blog & Edukasi |
@@ -505,6 +505,15 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 - Ganti nilai placeholder "Hampers lebaran premium untuk nasabah prioritas perbankan dengan tumbler grafir logo, leather notebook, dan hardbox. Minta dummy sampel sekarang." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
 - Ganti nilai placeholder "Tumbler bisa dilogo dengan laser engraving, teknik yang tercantum pada katalog Custom hamperslebaran.biz.id bersama mug keramik dan notebook. Metode branding notebook, termasuk leather notebook, dikonfirmasi saat penyusunan dummy sampel, sehingga posisi, ukuran, dan warna logo bank dapat disetujui lebih dulu sebelum produksi massal." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
 - Ganti nilai placeholder "Citra bank terjaga lewat hardbox berfinishing rapi, palet warna dan logo sesuai pedoman identitas bank, serta kartu ucapan bertanda tangan pimpinan. Hindari logo berukuran berlebihan dan kemasan murahan. Dummy sampel membantu tim Marketing dan PR menilai kualitas fisik sebelum paket diproduksi untuk seluruh nasabah." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
+
+---
+
+### 📄 [blog/hampers-lebaran-premium-untuk-relasi-bisnis-vvip.html](file:///C:/Users/ASUS/Downloads/hampers-lebaran-main/hampers-lebaran-main/blog/hampers-lebaran-premium-untuk-relasi-bisnis-vvip.html)
+
+- **Status**: 🟢 **VALID**
+- **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-premium-untuk-relasi-bisnis-vvip`
+- **Tipe Schema**: `WebPage`, `ImageObject`, `Person`, `Organization`, `BlogPosting`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
+- **Jumlah Blok JSON-LD**: 1
 
 ---
 
