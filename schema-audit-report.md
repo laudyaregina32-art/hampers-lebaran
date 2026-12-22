@@ -1,6 +1,6 @@
 # 📊 Laporan Audit Structured Data & JSON-LD
 **Proyek:** Hampers Lebaran (*hamperslebaran.biz.id*)  
-**Tanggal Audit:** 2026-12-22 03:23:10 WIB  
+**Tanggal Audit:** 2026-12-22 03:32:00 WIB  
 **Engine Validasi:** `@adobe/structured-data-validator` v1.7.0, `@marbec/web-auto-extractor` v2.2.1, & Schema.org Specification  
 
 ---
@@ -16,8 +16,8 @@
 
 | Metrik Audit | Nilai | Status |
 | :--- | :---: | :--- |
-| **Total File HTML Di-scan** | **134** | Tercover seluruhnya secara rekursif |
-| **Halaman dengan JSON-LD** | **133** | Halaman utama, produk, blog, & info |
+| **Total File HTML Di-scan** | **135** | Tercover seluruhnya secara rekursif |
+| **Halaman dengan JSON-LD** | **134** | Halaman utama, produk, blog, & info |
 | **Total Error Kritis (Errors)** | **0** | ✅ 0 Error (Sintaks valid & bersih) |
 | **Total Warnings / Saran Optimasi** | **163** | ⚠️ Properti rekomendasi Google & penempatan skema |
 | **Status Kesiapan SERP Lokal** | **Sangat Baik (Siap Optimasi)** | Struktur data valid & siap tahap penyempurnaan |
@@ -30,16 +30,16 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 
 | Tipe Schema (@type) | Jumlah Halaman Terkait | Peruntukan Halaman |
 | :--- | :---: | :--- |
-| `ListItem` | 133 | Navigasi & Hierarki Breadcrumb |
-| `BreadcrumbList` | 132 | Navigasi & Hierarki Breadcrumb |
-| `WebPage` | 123 | Struktur Halaman Web |
-| `FAQPage` | 122 | Halaman Tanya Jawab Interaktif |
-| `Question` | 122 | Halaman Tanya Jawab Interaktif |
-| `Answer` | 122 | Halaman Tanya Jawab Interaktif |
-| `Organization` | 106 | Identitas Bisnis & Brand |
-| `ImageObject` | 94 | Entitas Pendukung |
-| `Person` | 92 | Entitas Pendukung |
-| `BlogPosting` | 88 | Artikel Blog & Edukasi |
+| `ListItem` | 134 | Navigasi & Hierarki Breadcrumb |
+| `BreadcrumbList` | 133 | Navigasi & Hierarki Breadcrumb |
+| `WebPage` | 124 | Struktur Halaman Web |
+| `FAQPage` | 123 | Halaman Tanya Jawab Interaktif |
+| `Question` | 123 | Halaman Tanya Jawab Interaktif |
+| `Answer` | 123 | Halaman Tanya Jawab Interaktif |
+| `Organization` | 107 | Identitas Bisnis & Brand |
+| `ImageObject` | 95 | Entitas Pendukung |
+| `Person` | 93 | Entitas Pendukung |
+| `BlogPosting` | 89 | Artikel Blog & Edukasi |
 | `Thing` | 42 | Entitas Pendukung |
 | `WebSite` | 32 | Struktur Halaman Web |
 | `Article` | 16 | Artikel Blog & Edukasi |
@@ -312,6 +312,15 @@ Berikut adalah ragam entitas structured data yang diterapkan pada situs:
 - Ganti nilai placeholder "Kirim panduan brand beserta kode Pantone, CMYK, atau HEX, lalu minta contoh bahan atau dummy fisik. Bandingkan contoh tersebut di bawah cahaya siang, bukan hanya di layar. Setujui warna secara tertulis sebelum produksi massal karena setiap material menyerap tinta secara berbeda." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
 - Ganti nilai placeholder "Lama approval desain tidak dipublikasikan sebagai angka tetap karena bergantung pada jumlah revisi, kecepatan persetujuan internal, dan jenis kustomisasi. Minta jadwal tertulis berisi batas kirim brief, mockup, dummy, persetujuan akhir, dan pengiriman. Tunjuk satu penanggung jawab persetujuan agar revisi tidak berulang." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
 - Ganti nilai placeholder "Hasil branding dapat diperiksa melalui dummy atau sampel. Untuk pemesanan korporat skala besar, dummy hampers dapat disediakan setelah penawaran kerja sama disepakati. Periksa posisi logo, warna foil, teks pita, ejaan kartu ucapan, dan susunan isi sebelum memberikan persetujuan produksi." dengan data resmi operasional bisnis (misalnya nomor kontak WhatsApp aktif).
+
+---
+
+### 📄 [blog/hampers-lebaran-custom-untuk-perusahaan-nasional.html](file:///C:/Users/ASUS/Downloads/hampers-lebaran-main/hampers-lebaran-main/blog/hampers-lebaran-custom-untuk-perusahaan-nasional.html)
+
+- **Status**: 🟢 **VALID**
+- **Canonical Link**: `https://hamperslebaran.biz.id/blog/hampers-lebaran-custom-untuk-perusahaan-nasional`
+- **Tipe Schema**: `WebPage`, `ImageObject`, `Person`, `Organization`, `BlogPosting`, `BreadcrumbList`, `ListItem`, `FAQPage`, `Question`, `Answer`
+- **Jumlah Blok JSON-LD**: 1
 
 ---
 
