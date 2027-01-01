@@ -11,7 +11,7 @@
         "uji-saka-291226-hampers-teh-dan-kukis": {
             "name": "Uji SAKA 291226 - Hampers Teh dan Kukis",
             "description": "Pengujian tambah dan edit produk melalui dashboard SAKA. Produk ini tidak tersedia untuk pemesanan.",
-            "category": "Hampers"
+            "category": "pilihan"
         }
     },
     "articles": {}
