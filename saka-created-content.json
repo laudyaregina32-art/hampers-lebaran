@@ -1,13 +1,18 @@
 {
-  "version": 1,
-  "products": {
-    "uji-saka-hampers-kurma-safa": {
-      "name": "[Uji SAKA] Hampers Kurma Safa",
-      "description": "Produk uji coba. Harga simulasi. Tidak dijual.\n\nPilihan kurma dalam kotak hijau bersekat dengan sentuhan pita emas. Cocok untuk bingkisan Lebaran bagi rekan kerja dan mitra usaha.",
-      "category": "Korporat",
-      "public_price": 165000,
-      "image": "/assets/images/hampers-kurma-corporate-gift.webp"
-    }
-  },
-  "articles": {}
+    "version": 1,
+    "products": {
+        "uji-saka-hampers-kurma-safa": {
+            "name": "[Uji SAKA] Hampers Kurma Safa",
+            "description": "Produk uji coba. Harga simulasi. Tidak dijual.\n\nPilihan kurma dalam kotak hijau bersekat dengan sentuhan pita emas. Cocok untuk bingkisan Lebaran bagi rekan kerja dan mitra usaha.",
+            "category": "Korporat",
+            "public_price": 165000,
+            "image": "/assets/images/hampers-kurma-corporate-gift.webp"
+        },
+        "uji-saka-291226-hampers-teh-dan-kukis": {
+            "name": "Uji SAKA 291226 - Hampers Teh dan Kukis",
+            "description": "Entri pengujian katalog SAKA. Produk ini tidak tersedia untuk pemesanan.",
+            "category": "Hampers"
+        }
+    },
+    "articles": {}
 }
